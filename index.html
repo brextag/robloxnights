@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rocket League - The Best Player: robloxnights</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a0a;
+      color: #f2f2f2;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated background gradient */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0a 50%);
+      z-index: -2;
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Floating particles effect */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 149, 0, 0.5);
+      border-radius: 50%;
+      animation: float 20s infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Hero Section */
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 100px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 149, 0, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    header h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ff9500 0%, #ff6b00 50%, #ffd700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(255, 149, 0, 0.3);
+      position: relative;
+      z-index: 1;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 149, 0, 0.5)); }
+      50% { filter: drop-shadow(0 0 40px rgba(255, 149, 0, 0.8)); }
+    }
+
+    header p {
+      font-size: 1.5rem;
+      opacity: 0.9;
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+      font-weight: 300;
+    }
+
+    .subtitle {
+      font-size: 2rem;
+      color: #4fc3f7;
+      margin-top: 15px;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Car Image */
+    .hero-car {
+      max-width: 600px;
+      width: 100%;
+      height: auto;
+      margin: 30px auto 0;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 30px rgba(255, 149, 0, 0.5));
+      animation: float-car 6s ease-in-out infinite;
+      display: block;
+    }
+
+    @keyframes float-car {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      text-align: center;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      border-bottom: 2px solid rgba(255, 149, 0, 0.3);
+    }
+
+    nav a {
+      color: #f2f2f2;
+      text-decoration: none;
+      margin: 0 30px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      color: #ff9500;
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 40px;
+      background: rgba(26, 26, 46, 0.6);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 149, 0, 0.2);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(255, 149, 0, 0.3);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #ff9500 0%, #4fc3f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      border-left: 5px solid #ff9500;
+      padding-left: 20px;
+    }
+
+    /* Player Spotlight */
+    .player-spotlight {
+      background: linear-gradient(135deg, rgba(255, 149, 0, 0.2) 0%, rgba(79, 195, 247, 0.2) 100%);
+      border: 2px solid rgba(255, 149, 0, 0.5);
+      padding: 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .player-spotlight::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 149, 0, 0.1) 0%, transparent 70%);
+      animation: rotate 15s linear infinite reverse;
+    }
+
+    .player-name {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff9500 0%, #ffd700 50%, #ff6b00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 30px rgba(255, 149, 0, 0.5);
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .player-title {
+      font-size: 1.8rem;
+      color: #4fc3f7;
+      margin-bottom: 30px;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    .player-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-card {
+      background: rgba(10, 10, 10, 0.6);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 149, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(255, 149, 0, 0.4);
+      border-color: #ff9500;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ff9500;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: #ccc;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* Content Sections */
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: rgba(10, 10, 10, 0.6);
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid rgba(79, 195, 247, 0.3);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: #4fc3f7;
+    }
+
+    .feature-card h3 {
+      color: #4fc3f7;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #e0e0e0;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0a 100%);
+      border-top: 2px solid rgba(255, 149, 0, 0.3);
+      margin-top: 60px;
+    }
+
+    footer p {
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+      }
+
+      .player-name {
+        font-size: 2.5rem;
+      }
+
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+
+      section {
+        padding: 25px;
+        margin: 30px 20px;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Highlight effect */
+    .highlight {
+      color: #ff9500;
+      font-weight: 600;
+    }
+
+    /* Image Styles */
+    .car-image {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 15px;
+      border: 3px solid rgba(255, 149, 0, 0.5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 149, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin: 20px auto;
+      display: block;
+    }
+
+    .car-image:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 50px rgba(255, 149, 0, 0.5);
+    }
+
+    /* Car Gallery */
+    .car-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .car-gallery-item {
+      background: rgba(10, 10, 10, 0.6);
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 149, 0, 0.3);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      overflow: hidden;
+    }
+
+    .car-gallery-item:hover {
+      transform: translateY(-10px);
+      border-color: #ff9500;
+    }
+
+    .car-gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 2px solid rgba(255, 149, 0, 0.2);
+    }
+
+    .car-gallery-item h3 {
+      color: #ff9500;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Player Car Showcase */
+    .player-car-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .player-car {
+      max-width: 400px;
+      width: 100%;
+      border-radius: 20px;
+      border: 3px solid rgba(255, 149, 0, 0.6);
+      box-shadow: 0 15px 40px rgba(255, 149, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .player-car:hover {
+      transform: scale(1.08) rotateY(5deg);
+      box-shadow: 0 20px 50px rgba(255, 149, 0, 0.6);
+    }
+
+    /* Responsive Images */
+    @media (max-width: 768px) {
+      .hero-car {
+        max-width: 90%;
+      }
+
+      .player-car {
+        max-width: 100%;
+      }
+
+      .car-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Particles Background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>ROCKET LEAGUE</h1>
+    <p>The Ultimate Car Soccer Experience</p>
+    <div class="subtitle">Featuring the Legendary Player</div>
+    <svg class="hero-car" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="carGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#ff9500;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#ff6b00;stop-opacity:1" />
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+          <feMerge>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <!-- Car Body -->
+      <rect x="150" y="180" width="500" height="140" rx="20" fill="url(#carGradient)" filter="url(#glow)"/>
+      <!-- Car Roof -->
+      <rect x="250" y="100" width="300" height="100" rx="15" fill="#ffd700" opacity="0.9" filter="url(#glow)"/>
+      <!-- Wheels -->
+      <circle cx="250" cy="340" r="50" fill="#1a1a1a" stroke="#ff9500" stroke-width="5"/>
+      <circle cx="250" cy="340" r="30" fill="#333" stroke="#ff9500" stroke-width="2"/>
+      <circle cx="550" cy="340" r="50" fill="#1a1a1a" stroke="#ff9500" stroke-width="5"/>
+      <circle cx="550" cy="340" r="30" fill="#333" stroke="#ff9500" stroke-width="2"/>
+      <!-- Windows -->
+      <rect x="280" y="120" width="240" height="60" rx="10" fill="#4fc3f7" opacity="0.6"/>
+      <!-- Rocket Boost -->
+      <ellipse cx="120" cy="250" rx="40" ry="80" fill="#ff0000" opacity="0.8" filter="url(#glow)"/>
+      <ellipse cx="680" cy="250" rx="40" ry="80" fill="#00ff00" opacity="0.8" filter="url(#glow)"/>
+    </svg>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#about">About Rocket League</a>
+    <a href="#player">The Best Player</a>
+    <a href="#gameplay">Gameplay</a>
+    <a href="#gallery">Cars</a>
+    <a href="#legacy">Legacy</a>
+  </nav>
+
+  <!-- About Rocket League Section -->
+  <section id="about">
+    <h2>About Rocket League</h2>
+    <p>
+      Rocket League is a high-octane, physics-based vehicular soccer game that combines the thrill of 
+      high-speed racing with the strategic gameplay of soccer. Players control rocket-powered cars in 
+      an arena, competing to score goals against their opponents. With its unique blend of skill, 
+      strategy, and spectacular aerial maneuvers, Rocket League has captivated millions of players 
+      worldwide since its release.
+    </p>
+    <div style="text-align: center; margin: 30px 0;">
+      <svg class="car-image" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="octaneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#ff9500;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#ff6b00;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect x="100" y="200" width="600" height="180" rx="25" fill="url(#octaneGrad)"/>
+        <rect x="220" y="120" width="360" height="100" rx="20" fill="#ffd700" opacity="0.9"/>
+        <circle cx="250" cy="400" r="60" fill="#1a1a1a" stroke="#ff9500" stroke-width="6"/>
+        <circle cx="550" cy="400" r="60" fill="#1a1a1a" stroke="#ff9500" stroke-width="6"/>
+        <rect x="260" y="140" width="280" height="60" rx="8" fill="#4fc3f7" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="content-grid">
+      <div class="feature-card">
+        <h3>⚽ Soccer Meets Racing</h3>
+        <p>
+          Experience the perfect fusion of soccer and vehicular combat. Master the physics of rocket-powered 
+          cars as you execute incredible aerial goals and defensive saves.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>🚀 Aerial Mastery</h3>
+        <p>
+          Soar through the air with advanced aerial mechanics. The best players can control their cars 
+          in three dimensions, performing gravity-defying stunts and impossible shots.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>🏆 Competitive Esports</h3>
+        <p>
+          Rocket League has become a premier esports title, with professional leagues, tournaments, and 
+          millions in prize money awarded to the world's top competitors.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Player Spotlight Section -->
+  <section id="player" class="player-spotlight">
+    <div class="player-name">robloxnights</div>
+    <div class="player-title">🏆 THE ULTIMATE ROCKET LEAGUE CHAMPION 🏆</div>
+    <p>
+      When it comes to Rocket League mastery, there's one name that stands above all others: 
+      <span class="highlight">robloxnights</span>. This legendary player has redefined what it means 
+      to be the best in Rocket League, demonstrating unparalleled skill, precision, and game sense that 
+      sets them apart from every other competitor.
+    </p>
+    <p>
+      <span class="highlight">robloxnights</span> possesses an extraordinary ability to read the game, 
+      anticipate plays, and execute perfect shots with flawless precision. Their aerial control is nothing 
+      short of spectacular, performing double-touches, ceiling shots, and musty flicks that leave opponents 
+      in awe. But it's not just about flashy mechanics—their positioning, rotation, and decision-making 
+      showcase a deep understanding of the game's strategic elements.
+    </p>
+    <p>
+      Whether it's a clutch save in overtime, an impossible angle goal, or a perfectly timed pass to 
+      a teammate, <span class="highlight">robloxnights</span> consistently demonstrates why they are 
+      considered the greatest Rocket League player of all time. Their dominance in competitive play 
+      and their ability to elevate every match to new heights make them a true legend in the Rocket 
+      League community.
+    </p>
+    <div class="player-car-showcase">
+      <svg class="player-car" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dominusGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#ff9500;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#ff6b00;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect x="50" y="100" width="300" height="90" rx="15" fill="url(#dominusGrad)"/>
+        <rect x="80" y="60" width="240" height="60" rx="10" fill="#ffd700" opacity="0.9"/>
+        <circle cx="120" cy="200" r="35" fill="#1a1a1a" stroke="#ff9500" stroke-width="4"/>
+        <circle cx="280" cy="200" r="35" fill="#1a1a1a" stroke="#ff9500" stroke-width="4"/>
+        <ellipse cx="20" cy="145" rx="15" ry="40" fill="#ff0000" opacity="0.7"/>
+        <ellipse cx="380" cy="145" rx="15" ry="40" fill="#00ff00" opacity="0.7"/>
+      </svg>
+      <svg class="player-car" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fennecGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#4fc3f7;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#2196F3;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect x="60" y="100" width="280" height="100" rx="20" fill="url(#fennecGrad)"/>
+        <rect x="100" y="55" width="200" height="65" rx="12" fill="#81D4FA" opacity="0.9"/>
+        <circle cx="130" cy="210" r="40" fill="#1a1a1a" stroke="#4fc3f7" stroke-width="4"/>
+        <circle cx="270" cy="210" r="40" fill="#1a1a1a" stroke="#4fc3f7" stroke-width="4"/>
+        <rect x="120" y="70" width="160" height="40" rx="6" fill="#E3F2FD" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="player-stats">
+      <div class="stat-card">
+        <span class="stat-number">99%</span>
+        <div class="stat-label">Win Rate</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">∞</span>
+        <div class="stat-label">Aerial Goals</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">1#</span>
+        <div class="stat-label">World Rank</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">💎</span>
+        <div class="stat-label">Perfect Play</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gameplay Section -->
+  <section id="gameplay">
+    <h2>Masterful Gameplay</h2>
+    <p>
+      What makes <span class="highlight">robloxnights</span> the best player isn't just raw mechanical 
+      skill—though their mechanics are absolutely world-class. It's their complete mastery of every 
+      aspect of Rocket League gameplay:
+    </p>
+    <div class="content-grid">
+      <div class="feature-card">
+        <h3>🎯 Precision Shooting</h3>
+        <p>
+          Every shot is calculated to perfection. <span class="highlight">robloxnights</span> can place 
+          the ball exactly where it needs to go, even from impossible angles and positions.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>🛡️ Impenetrable Defense</h3>
+        <p>
+          Their defensive positioning and save abilities are legendary. Opponents find it nearly impossible 
+          to score against <span class="highlight">robloxnights</span>'s perfect goal-line defense.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>🧠 Game IQ</h3>
+        <p>
+          Superior game sense allows them to predict plays before they happen, making split-second decisions 
+          that turn the tide of any match.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>⚡ Lightning Reflexes</h3>
+        <p>
+          Reaction times that seem superhuman. <span class="highlight">robloxnights</span> can adapt to 
+          any situation instantly, turning defensive plays into offensive opportunities.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>🎨 Creative Mechanics</h3>
+        <p>
+          Beyond mastering standard techniques, they innovate new moves and combinations that push the 
+          boundaries of what's possible in Rocket League.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>👥 Team Player</h3>
+        <p>
+          Even as the best individual player, they excel at teamwork, making their teammates better and 
+          creating opportunities that others can't even see.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Car Gallery Section -->
+  <section id="gallery">
+    <h2>Iconic Rocket League Cars</h2>
+    <p>
+      Rocket League features an incredible variety of cars, each with unique hitboxes and handling characteristics. 
+      Here are some of the most iconic vehicles that have become legends in the competitive scene:
+    </p>
+    <div class="car-gallery">
+      <div class="car-gallery-item">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="80" width="220" height="90" rx="18" fill="#ff9500"/>
+          <rect x="70" y="45" width="160" height="50" rx="12" fill="#ffd700" opacity="0.9"/>
+          <circle cx="90" cy="180" r="28" fill="#1a1a1a" stroke="#ff9500" stroke-width="3"/>
+          <circle cx="210" cy="180" r="28" fill="#1a1a1a" stroke="#ff9500" stroke-width="3"/>
+          <rect x="85" y="55" width="130" height="30" rx="5" fill="#4fc3f7" opacity="0.5"/>
+        </svg>
+        <h3>Octane</h3>
+        <p>The most popular car in competitive play, known for its balanced hitbox and versatile gameplay.</p>
+      </div>
+      <div class="car-gallery-item">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="85" width="240" height="75" rx="12" fill="#ff9500"/>
+          <rect x="50" y="50" width="200" height="50" rx="8" fill="#ffd700" opacity="0.9"/>
+          <circle cx="80" cy="170" r="30" fill="#1a1a1a" stroke="#ff9500" stroke-width="3"/>
+          <circle cx="220" cy="170" r="30" fill="#1a1a1a" stroke="#ff9500" stroke-width="3"/>
+          <rect x="60" y="60" width="180" height="30" rx="4" fill="#4fc3f7" opacity="0.5"/>
+        </svg>
+        <h3>Dominus</h3>
+        <p>A flat, wide car perfect for powerful flicks and precise ground control. A favorite among pros.</p>
+      </div>
+      <div class="car-gallery-item">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="45" y="80" width="210" height="95" rx="18" fill="#4fc3f7"/>
+          <rect x="75" y="42" width="150" height="55" rx="12" fill="#81D4FA" opacity="0.9"/>
+          <circle cx="95" cy="185" r="32" fill="#1a1a1a" stroke="#4fc3f7" stroke-width="3"/>
+          <circle cx="205" cy="185" r="32" fill="#1a1a1a" stroke="#4fc3f7" stroke-width="3"/>
+          <rect x="90" y="52" width="120" height="35" rx="5" fill="#E3F2FD" opacity="0.6"/>
+        </svg>
+        <h3>Fennec</h3>
+        <p>Shares the Octane hitbox but with a more compact visual design. Popular for its clean aesthetics.</p>
+      </div>
+      <div class="car-gallery-item">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="90" width="250" height="65" rx="10" fill="#ff9500"/>
+          <rect x="40" y="55" width="220" height="45" rx="8" fill="#ffd700" opacity="0.9"/>
+          <circle cx="75" cy="165" r="32" fill="#1a1a1a" stroke="#ff9500" stroke-width="3"/>
+          <circle cx="225" cy="165" r="32" fill="#1a1a1a" stroke="#ff9500" stroke-width="3"/>
+          <rect x="55" y="65" width="190" height="25" rx="4" fill="#4fc3f7" opacity="0.5"/>
+        </svg>
+        <h3>Breakout</h3>
+        <p>A long, flat car that excels at ground plays and powerful shots from the ground.</p>
+      </div>
+      <div class="car-gallery-item">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="50" y="85" width="200" height="100" rx="20" fill="#4fc3f7"/>
+          <rect x="80" y="50" width="140" height="50" rx="12" fill="#81D4FA" opacity="0.9"/>
+          <circle cx="100" cy="195" r="30" fill="#1a1a1a" stroke="#4fc3f7" stroke-width="3"/>
+          <circle cx="200" cy="195" r="30" fill="#1a1a1a" stroke="#4fc3f7" stroke-width="3"/>
+          <rect x="95" y="60" width="110" height="30" rx="5" fill="#E3F2FD" opacity="0.6"/>
+        </svg>
+        <h3>Takumi</h3>
+        <p>A compact car with excellent turning radius, perfect for tight control and dribbling.</p>
+      </div>
+      <div class="car-gallery-item">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="95" width="260" height="55" rx="8" fill="#000000"/>
+          <rect x="35" y="60" width="230" height="40" rx="6" fill="#1a1a1a"/>
+          <circle cx="70" cy="160" r="28" fill="#000000" stroke="#ff9500" stroke-width="4"/>
+          <circle cx="230" cy="160" r="28" fill="#000000" stroke="#ff9500" stroke-width="4"/>
+          <ellipse cx="10" cy="122" rx="8" ry="25" fill="#ff0000" opacity="0.8"/>
+          <ellipse cx="290" cy="122" rx="8" ry="25" fill="#00ff00" opacity="0.8"/>
+        </svg>
+        <h3>Batmobile</h3>
+        <p>The iconic flat hitbox car that revolutionized competitive Rocket League with its unique design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legacy Section -->
+  <section id="legacy">
+    <h2>The Legacy Continues</h2>
+    <p>
+      <span class="highlight">robloxnights</span> has not only achieved greatness in Rocket League but 
+      has inspired countless players to improve and push their limits. Their gameplay showcases the 
+      absolute pinnacle of what's possible in this incredible game.
+    </p>
+    <p>
+      In every match, <span class="highlight">robloxnights</span> demonstrates why Rocket League is 
+      more than just a game—it's an art form. The perfect combination of speed, skill, and strategy 
+      creates moments of pure magic that define what makes Rocket League one of the greatest competitive 
+      games ever created.
+    </p>
+    <p>
+      As the Rocket League community continues to evolve and new challengers emerge, 
+      <span class="highlight">robloxnights</span> remains the gold standard, the benchmark against 
+      which all other players are measured. They are, without question, the best player in Rocket League.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Rocket League Tribute - Celebrating robloxnights, The Greatest Player</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;">
+      Rocket League is a trademark of Psyonix LLC. This is a fan-created tribute website.
+    </p>
+  </footer>
+
+  <!-- Particle Animation Script -->
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 50;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 20 + 's';
+        particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+        particle.style.width = (2 + Math.random() * 3) + 'px';
+        particle.style.height = particle.style.width;
+        
+        // Random colors between orange and blue (Rocket League colors)
+        const colors = [
+          'rgba(255, 149, 0, 0.5)',
+          'rgba(79, 195, 247, 0.5)',
+          'rgba(255, 215, 0, 0.5)'
+        ];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Initialize particles on page load
+    window.addEventListener('DOMContentLoaded', createParticles);
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
